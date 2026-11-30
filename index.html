@@ -3,330 +3,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123c69">
-<title>MATHIA - Apprendre les mathématiques</title>
+<meta name="theme-color" content="#102b46">
+<title>MATHIA — Apprendre les mathématiques</title>
 <style>
-:root{--blue:#123c69;--light:#eef5fc;--green:#15966a;--orange:#f39c32;--dark:#172b4d;--gray:#64748b;--red:#dc3545}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7fc;color:var(--dark);line-height:1.6}
-header{background:var(--blue);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:bold;letter-spacing:1px}.logo span{color:#65e6ad}
-nav{display:flex;gap:6px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px}nav a:hover{background:#ffffff25}
-.hero{background:linear-gradient(120deg,#123c69,#176b87);color:#fff;padding:45px 7%;text-align:center}.hero h1{font-size:35px;margin:0 0 10px}.hero p{max-width:700px;margin:auto}
-.container{width:92%;max-width:1150px;margin:25px auto}.card{background:#fff;border-radius:13px;padding:23px;margin-bottom:22px;box-shadow:0 3px 14px #172b4d12}
-h2{color:var(--blue)}h3{color:#176b87}.intro{color:var(--gray);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.subject{background:var(--light);padding:17px;border-radius:10px;border-left:5px solid var(--green)}
-button,.btn{border:0;background:var(--blue);color:#fff;padding:11px 16px;border-radius:7px;cursor:pointer;font-size:14px;margin:5px 3px}button:hover{opacity:.88}.green{background:var(--green)}.orange{background:var(--orange);color:#172b4d}.red{background:var(--red)}
-input,select{padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;max-width:100%}input[type=search]{width:100%;margin:10px 0}select{width:100%}
-.lesson{border:1px solid #dce6f1;border-radius:10px;margin:12px 0;overflow:hidden}.lesson-title{padding:14px;background:#f0f6fc;cursor:pointer;font-weight:bold;color:var(--blue)}.lesson-content{display:none;padding:18px}.lesson-content.active{display:block}
-.formula,.example,.note{padding:13px;margin:13px 0;border-radius:7px}.formula{background:#e9f7f1;border-left:4px solid var(--green);font-weight:bold}.example{background:#fff6e8;border-left:4px solid var(--orange)}.note{background:#fff8e8}
-.exercise,.question{background:#f6f8fb;border:1px solid #e0e7ef;padding:15px;border-radius:9px;margin:14px 0}.exercise label,.question label{display:block;margin:7px 0;cursor:pointer}
-.result{margin-top:10px;font-weight:bold}.correct{color:var(--green);font-weight:bold}.incorrect{color:var(--red);font-weight:bold}
-table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ccd8e5;padding:9px;text-align:center}th{background:#eaf2fa}
-.eval-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}.eval-option{padding:16px;background:#eef5fc;border:1px solid #d8e5f2;border-radius:10px;text-align:center}.eval-option button{width:100%}
-#examArea,#examResult{display:none}.exam-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#eef5fc;padding:15px;border-radius:9px;margin:15px 0}.timer{font-size:22px;font-weight:bold;color:var(--red)}.score{font-size:35px;color:var(--green);font-weight:bold}
-.correction{border-top:1px solid #d7e3ed;padding:12px 0}.history-item{background:#f1f5f9;border-radius:7px;padding:12px;margin:9px 0}.stat-box{background:#eef5fc;padding:16px;border-radius:10px;text-align:center}.stat-box strong{font-size:26px;color:var(--green);display:block}
-.progress{height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--green);width:0}
-.training-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:#f5f8fc;padding:15px;border-radius:10px;margin:15px 0}
-.training-controls label{font-weight:bold;font-size:14px}.training-controls select{margin-top:5px}
-.badge{display:inline-block;background:#e9f7f1;color:#116448;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
-.hidden{display:none!important}footer{text-align:center;padding:25px;background:var(--blue);color:#fff;margin-top:35px}
-@media(max-width:600px){.hero h1{font-size:27px}header{justify-content:center}nav{justify-content:center}.card{padding:16px}table{font-size:13px}th,td{padding:6px}}
+:root{--navy:#102b46;--blue:#17476b;--teal:#167d73;--gold:#c49a52;--bg:#eef2f6;--ink:#203449;--muted:#68798a;--white:#fff;--line:#dce4eb;--soft:#f1f6fa;--good:#18794e;--bad:#b42318}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 14px #102b4622}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px}.logo{font-weight:850;letter-spacing:1.5px;font-size:21px;color:#fff;text-decoration:none}.logo span{color:#9bc9c1}
+nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#e8f0f6;text-decoration:none;font-size:13px}nav a:hover{color:#b9ddd5}
+.hero{background:linear-gradient(120deg,#123b5d,#176c78);color:#fff;text-align:center;padding:36px 18px 42px}.hero h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}.hero p{max-width:760px;margin:0 auto;color:#e5f0f4}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid #e7edf2;border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 5px 18px #20344909}.panel h2{font-size:20px;margin:0 0 8px;color:#173d5b}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.feature{background:var(--soft);border-left:4px solid var(--teal);padding:14px;border-radius:10px;min-height:108px}.feature strong{display:block;color:#24576d;margin-bottom:7px}.feature p{font-size:13px;margin:0;color:#536577}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select,.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}.toolbar input{flex:1;min-width:180px}
+.subject-title{margin:20px 0 10px;color:#1c6570;font-size:14px;text-transform:uppercase;letter-spacing:.3px}
+.chapter{border:1px solid #e4ebf0;border-radius:11px;margin:8px 0;overflow:hidden}.chapter summary{list-style:none;cursor:pointer;background:#f1f6fa;padding:13px 15px;font-weight:700;color:#244a66}.chapter summary::-webkit-details-marker{display:none}.chapter summary:after{content:"＋";float:right;color:var(--teal)}.chapter[open] summary:after{content:"−"}.chapter-body{padding:16px 17px;border-top:1px solid #e5edf2}.chapter-body h4{margin:14px 0 5px;color:#176c70}.chapter-body p{margin:7px 0}.formula{background:#f6f8fa;border-left:3px solid var(--gold);padding:10px 13px;border-radius:6px;margin:10px 0;font-weight:650;overflow-wrap:anywhere}.example{background:#f0f7f5;border-radius:9px;padding:12px;margin:10px 0}.example b{color:#176c56}
+button,.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer;font:inherit}button:hover,.btn:hover{filter:brightness(1.1)}button.secondary{background:#e9f0f5;color:#244a66}button.teal{background:var(--teal)}button.danger{background:#a93636}.button-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quizbox{border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0;background:#fff}.question{font-weight:700;margin:0 0 10px}.answers{display:grid;gap:8px}.answers label{display:flex;gap:9px;align-items:flex-start;background:#f5f8fa;padding:10px;border-radius:8px;cursor:pointer}.answers input{margin-top:5px}.feedback{margin-top:10px;padding:10px;border-radius:8px;font-size:14px}.correct{background:#e9f6ef;color:#17623f}.incorrect{background:#fff0ee;color:#9d2b22}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f2f6f9;padding:14px;border-radius:10px;text-align:center}.stat strong{display:block;font-size:23px;color:#176c70}
+.progress-track{height:10px;background:#e6edf2;border-radius:20px;overflow:hidden}.progress-fill{height:100%;background:var(--teal);width:0}
+footer{text-align:center;padding:24px;color:#718091;font-size:12px}
+.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}.pill{display:inline-block;background:#e8f2f0;color:#176c60;border-radius:30px;padding:3px 9px;font-size:12px;font-weight:700}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;padding:10px 16px}nav{gap:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:17px}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.hero{padding:28px 14px}.panel{padding:14px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">MAT<span>HIA</span></div>
- <nav><a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#exercices">Entraînement</a><a href="#evaluation">Évaluations</a><a href="#progression">Progression</a></nav>
-</header>
-<section class="hero" id="accueil"><h1>Bienvenue sur MATHIA</h1><p>Apprends les mathématiques autrement ! Des cours, des exemples, des exercices corrigés et des évaluations pour progresser à ton rythme.</p></section>
-<main class="container">
-<section class="card">
- <h2>Ton espace d'apprentissage</h2><p class="intro">MATHIA accompagne les élèves de 10ᵉ année dans leur apprentissage des mathématiques.</p>
- <div class="grid">
-  <div class="subject"><h3>📘 Des cours</h3><p>Des explications et des exemples progressifs.</p></div>
-  <div class="subject"><h3>✏️ Des exercices</h3><p>Entraîne-toi chapitre par chapitre.</p></div>
-  <div class="subject"><h3>🎯 Des évaluations</h3><p>Teste tes connaissances et obtiens une note.</p></div>
-  <div class="subject"><h3>📊 Ta progression</h3><p>Consulte tes résultats enregistrés.</p></div>
- </div>
-</section>
-<section class="card" id="cours"><h2>📚 Bibliothèque des cours</h2><p class="intro">Sélectionne une matière ou recherche un chapitre.</p><input type="search" id="rechercheCours" placeholder="Rechercher un cours ou un chapitre..." oninput="afficherCours(this.value)"><div id="listeCours"></div></section>
+<header><div class="nav"><a class="logo" href="#accueil">MAT<span>H</span>IA</a><nav>
+<a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#entrainement">Entraînement</a><a href="#evaluations">Évaluations</a><a href="#progression">Progression</a>
+</nav></div></header>
+<section class="hero" id="accueil"><h1>Bienvenue sur MATHIA</h1><p>Apprends les mathématiques autrement ! Des cours progressifs, des exemples expliqués, des exercices et des évaluations pour avancer à ton rythme.</p></section>
+<main>
+<section class="panel"><h2>Ton espace d'apprentissage</h2><p class="sub">MATHIA accompagne les élèves de 10e année dans leur apprentissage des mathématiques.</p>
+<div class="cards">
+<div class="feature"><strong>📘 Des cours</strong><p>Des explications et des exemples progressifs.</p></div>
+<div class="feature"><strong>✏️ Des exercices</strong><p>Entraîne-toi chapitre par chapitre.</p></div>
+<div class="feature"><strong>🎯 Des évaluations</strong><p>Teste tes connaissances et obtiens une note.</p></div>
+<div class="feature"><strong>📊 Ta progression</strong><p>Consulte tes résultats enregistrés sur cet appareil.</p></div>
+</div></section>
 
-<section class="card" id="exercices">
- <h2>✏️ Entraînement par chapitre</h2>
- <p class="intro">Choisis une matière, un chapitre, un niveau et le nombre de questions. Le premier chapitre d'Algèbre dispose d'une banque de 50 questions progressives.</p>
- <div class="training-controls">
-  <label>Matière<select id="matiereTraining" onchange="actualiserChapitres()"><option>Algèbre</option><option>Géométrie</option><option>Fonctions</option><option>Statistiques</option></select></label>
-  <label>Chapitre<select id="chapitreTraining"></select></label>
-  <label>Niveau<select id="niveauTraining"><option value="Tous">Tous les niveaux</option><option value="Facile">Facile</option><option value="Intermédiaire">Intermédiaire</option><option value="Difficile">Difficile</option></select></label>
-  <label>Nombre de questions<select id="nombreTraining"><option value="10">10 questions</option><option value="20">20 questions</option><option value="50" selected>50 questions</option></select></label>
- </div>
- <button class="green" onclick="demarrerEntrainement()">Commencer l'entraînement</button>
- <button onclick="reinitialiserEntrainement()">Réinitialiser</button>
- <div id="infoTraining" class="note">Sélectionne tes paramètres puis commence. Les chapitres sans banque dédiée utilisent des questions de révision de leur matière.</div>
- <div id="zoneExercices"></div><button id="corrigerTraining" class="green hidden" onclick="corrigerEntrainement()">Corriger mon entraînement</button>
- <div id="resultatEntrainement" class="result"></div>
+<section class="panel" id="cours"><h2>📚 Bibliothèque des cours</h2><p class="sub">Sélectionne une matière ou recherche un chapitre. Ouvre un chapitre pour consulter le cours.</p>
+<div class="toolbar"><input id="searchCourse" type="search" placeholder="Rechercher un cours ou un chapitre..." oninput="filterCourses()"></div>
+<div id="courseLibrary"></div>
 </section>
 
-<section class="card" id="evaluation">
- <h2>🎯 Centre d'évaluation MATHIA</h2><p class="intro">Choisis une matière. Les questions sont mélangées et le temps est limité.</p>
- <div class="note"><b>Consigne :</b> lis attentivement chaque question. À la fin, tu obtiendras une note sur 20 et une correction détaillée.</div>
- <div class="eval-options" id="evalOptions">
-  <div class="eval-option"><h3>📘 Algèbre</h3><p>Nombres, calculs et équations.</p><button onclick="demarrerEvaluation('Algèbre')">Commencer</button></div>
-  <div class="eval-option"><h3>📐 Géométrie</h3><p>Angles, triangles et théorèmes.</p><button onclick="demarrerEvaluation('Géométrie')">Commencer</button></div>
-  <div class="eval-option"><h3>📈 Fonctions</h3><p>Images, fonctions et variations.</p><button onclick="demarrerEvaluation('Fonctions')">Commencer</button></div>
-  <div class="eval-option"><h3>📊 Statistiques</h3><p>Moyenne, médiane et fréquences.</p><button onclick="demarrerEvaluation('Statistiques')">Commencer</button></div>
-  <div class="eval-option"><h3>🏆 Évaluation générale</h3><p>Questions de toutes les matières.</p><button class="green" onclick="demarrerEvaluation('Générale')">Commencer</button></div>
- </div>
- <div id="examArea"><div class="exam-top"><div><b id="examTitle">Évaluation</b><br><span id="examProgress"></span></div><div class="timer" id="timer">10:00</div></div><div id="questionsContainer"></div><button class="green" onclick="terminerEvaluation()">Terminer et corriger</button><button class="red" onclick="annulerEvaluation()">Annuler</button></div>
- <div id="examResult"><h3>Résultat de ton évaluation</h3><div class="score" id="scoreValue">0/20</div><p id="scoreMessage"></p><h3>Correction détaillée</h3><div id="corrections"></div><button class="green" onclick="nouvelleEvaluation()">Nouvelle évaluation</button></div>
+<section class="panel" id="entrainement"><h2>✏️ Entraînement par chapitre</h2><p class="sub">Choisis un chapitre puis réponds aux questions. Le mode progressif commence par des questions simples.</p>
+<div class="toolbar"><select id="trainingChapter" aria-label="Choisir un chapitre"></select><button class="teal" onclick="startTraining()">Commencer l'entraînement</button></div>
+<div id="trainingArea"><p class="small">Ton entraînement apparaîtra ici.</p></div>
 </section>
-<section class="card" id="progression"><h2>📊 Ma progression</h2><p class="intro">Tes résultats sont conservés sur cet appareil.</p>
- <div class="grid"><div class="stat-box"><strong id="nombreEvaluations">0</strong>Évaluations réalisées</div><div class="stat-box"><strong id="meilleureNote">0/20</strong>Meilleure note</div><div class="stat-box"><strong id="moyenneNotes">0/20</strong>Moyenne des notes</div></div>
- <h3>Historique des résultats</h3><div id="historyList"></div><button class="red" onclick="effacerHistorique()">Effacer l'historique</button>
-</section>
-<section class="card"><h2>💡 Conseils pour réussir</h2><ul><li>Lis attentivement chaque leçon.</li><li>Recopie les formules importantes dans ton cahier.</li><li>Refais les exemples sans regarder la correction.</li><li>Entraîne-toi régulièrement.</li><li>Analyse tes erreurs pour mieux progresser.</li></ul></section>
-</main>
-<footer><b>MATHIA</b> - Apprendre les mathématiques autrement.<br><small>Plateforme éducative pour les élèves de 10ᵉ année.</small></footer>
 
+<section class="panel" id="evaluations"><h2>🎯 Centre d'évaluations</h2><p class="sub">Une évaluation comporte 10 questions et donne une note sur 20. Les corrections sont affichées à la fin.</p>
+<div class="toolbar"><select id="examSubject"><option value="all">Toutes les matières</option><option value="Algèbre">Algèbre</option><option value="Géométrie">Géométrie</option><option value="Fonctions">Fonctions</option><option value="Statistiques">Statistiques</option></select><button onclick="startExam()">Démarrer l'évaluation</button></div>
+<div id="examArea"><p class="small">Aucune évaluation en cours.</p></div>
+</section>
+
+<section class="panel" id="progression"><h2>📈 Ma progression</h2><div class="stats">
+<div class="stat"><strong id="totalExams">0</strong><span class="small">Évaluations terminées</span></div>
+<div class="stat"><strong id="bestScore">—</strong><span class="small">Meilleure note /20</span></div>
+<div class="stat"><strong id="averageScore">—</strong><span class="small">Moyenne /20</span></div>
+</div><h3>Historique</h3><div id="historyList"><p class="small">Tes résultats apparaîtront ici.</p></div><div class="button-row"><button class="secondary" onclick="refreshProgress()">Actualiser</button><button class="danger" onclick="clearHistory()">Effacer l'historique</button></div></section>
+</main><footer>MATHIA · Apprendre, comprendre et progresser en mathématiques.</footer>
 <script>
-/* COURS : contenu conservé et organisé par matière et chapitre */
-const cours=[
-{matiere:"Algèbre",chapitres:[
-{titre:"Chapitre 1 : Les ensembles de nombres",contenu:`<h3>Les différents ensembles</h3><p>Les nombres sont regroupés dans plusieurs ensembles.</p><ul><li><b>ℕ :</b> nombres entiers naturels : 0, 1, 2, 3...</li><li><b>ℤ :</b> nombres entiers relatifs : ..., -2, -1, 0, 1...</li><li><b>𝔻 :</b> nombres décimaux : 2,5 ; -3,25...</li><li><b>ℚ :</b> nombres rationnels pouvant s'écrire sous forme de fraction.</li><li><b>ℝ :</b> nombres réels.</li></ul><div class="formula">ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ</div><div class="example"><b>Exemple :</b> 5 appartient à tous ces ensembles. -3 appartient à ℤ, 𝔻, ℚ et ℝ.</div><h3>Appartenance et inclusion</h3><p>∈ signifie « appartient à ». ⊂ signifie « est inclus dans ».</p><div class="example">-4 ∈ ℤ ; 2,5 ∈ 𝔻 ; ℕ ⊂ ℤ.</div><div class="note">√2 est un nombre réel irrationnel : il n'appartient pas à ℚ.</div>`},
-{titre:"Chapitre 2 : Les opérations sur les nombres réels",contenu:`<h3>Les quatre opérations</h3><ul><li>Addition : a + b</li><li>Soustraction : a - b</li><li>Multiplication : a × b</li><li>Division : a ÷ b, avec b ≠ 0.</li></ul><h3>Priorités opératoires</h3><ol><li>Parenthèses</li><li>Puissances</li><li>Multiplications et divisions</li><li>Additions et soustractions</li></ol><div class="example">A = 5 + 3 × 2 = 5 + 6 = <b>11</b>.</div><div class="formula">(+ )×(+) = + ; (-)×(-) = + ; (+)×(-) = - ; (-)×(+) = -</div>`},
-{titre:"Chapitre 3 : Puissances et racines carrées",contenu:`<h3>Les puissances</h3><div class="formula">aⁿ = a × a × ... × a (n facteurs)</div><p>Exemple : 2⁴ = 16.</p><div class="formula">aᵐ × aⁿ = aᵐ⁺ⁿ<br>aᵐ / aⁿ = aᵐ⁻ⁿ (a ≠ 0)<br>(aᵐ)ⁿ = aᵐⁿ</div><h3>Racine carrée</h3><p>La racine carrée d'un nombre positif est le nombre positif dont le carré donne ce nombre.</p><div class="example">√25 = 5 car 5² = 25.</div><div class="note">Dans ℝ, la racine carrée d'un nombre négatif n'est pas définie.</div>`},
-{titre:"Chapitre 4 : Développement et factorisation",contenu:`<h3>Développer</h3><div class="formula">a(b+c)=ab+ac</div><div class="example">3(x+4)=3x+12.</div><h3>Factoriser</h3><div class="formula">ab+ac=a(b+c)</div><div class="example">5x+15=5(x+3).</div><h3>Identités remarquables</h3><div class="formula">(a+b)²=a²+2ab+b²<br>(a-b)²=a²-2ab+b²<br>(a+b)(a-b)=a²-b²</div>`},
-{titre:"Chapitre 5 : Les équations du premier degré",contenu:`<p>Une équation est une égalité contenant une inconnue.</p><div class="formula">ax+b=0, avec a ≠ 0</div><div class="example">2x+6=14<br>2x=8<br><b>x=4</b></div><p>On effectue la même opération sur les deux membres pour conserver l'égalité.</p>`},
-{titre:"Chapitre 6 : Les inéquations",contenu:`<p>Une inéquation est une inégalité qui contient une inconnue.</p><div class="example">2x+3&gt;7<br>2x&gt;4<br><b>x&gt;2</b></div><div class="note">Lorsqu'on multiplie ou divise par un nombre négatif, on inverse le sens de l'inégalité.</div>`},
-{titre:"Chapitre 7 : Les fractions",contenu:`<p>Une fraction représente le quotient de deux nombres, avec un dénominateur non nul.</p><div class="example">12/18 = 2/3.<br>1/2 + 1/3 = 3/6 + 2/6 = 5/6.<br>2/3 × 4/5 = 8/15.<br>2/3 ÷ 4/5 = 2/3 × 5/4 = 5/6.</div>`},
-{titre:"Chapitre 8 : Notation scientifique et puissances de 10",contenu:`<div class="formula">10²=100 ; 10³=1000 ; 10⁻¹=0,1 ; 10⁻²=0,01</div><p>La notation scientifique est a × 10ⁿ avec 1 ≤ a &lt; 10.</p><div class="example">45 000 = 4,5 × 10⁴.<br>0,00072 = 7,2 × 10⁻⁴.</div>`}
+const lessons = [
+{subject:"Algèbre",chapters:[
+{title:"Les ensembles de nombres",level:"Fondamental",sections:[
+["Définition","Un ensemble est une collection de nombres. On utilise des symboles pour préciser à quel ensemble appartient un nombre."],
+["Les principaux ensembles","ℕ : entiers naturels (0, 1, 2, 3…). ℤ : entiers relatifs (…, −2, −1, 0, 1…). ℚ : nombres rationnels, qui s'écrivent sous la forme a/b avec b ≠ 0. ℝ : ensemble des nombres réels."],
+["Inclusion","ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Tout entier naturel est un entier relatif, tout entier relatif est rationnel et tout rationnel est réel. Certains réels, comme √2 et π, ne sont pas rationnels."]
+],example:"−5 appartient à ℤ et à ℚ ; 3/4 appartient à ℚ ; √2 appartient à ℝ mais pas à ℚ."},
+{title:"Les opérations sur les nombres réels",level:"Fondamental",sections:[
+["Addition et soustraction","Pour additionner deux nombres de même signe, on additionne leurs valeurs absolues et on conserve le signe. Pour des signes différents, on soustrait les valeurs absolues et on garde le signe du nombre de plus grande valeur absolue."],
+["Multiplication et division","Même signe : résultat positif. Signes différents : résultat négatif. La division par zéro est impossible."],
+["Priorités opératoires","On effectue d'abord les parenthèses, puis les puissances, ensuite les multiplications et divisions, enfin les additions et soustractions."]
+],example:"A = 8 − 3 × 2 = 8 − 6 = 2. B = (8 − 3) × 2 = 5 × 2 = 10."},
+{title:"Puissances et racines carrées",level:"Intermédiaire",sections:[
+["Puissance","Pour a réel et n entier positif, aⁿ est le produit de n facteurs égaux à a. a¹ = a et, si a ≠ 0, a⁰ = 1."],
+["Règles de calcul","aᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ/aⁿ = aᵐ⁻ⁿ si a ≠ 0 ; (aᵐ)ⁿ = aᵐⁿ ; (ab)ⁿ = aⁿbⁿ."],
+["Racine carrée","√a est le nombre positif dont le carré vaut a, pour a ≥ 0. √(a²) = |a|."]
+],example:"2³ × 2² = 2⁵ = 32. √49 = 7 car 7² = 49."},
+{title:"Développement et factorisation",level:"Intermédiaire",sections:[
+["Distributivité simple","Pour tous nombres a, b et k : k(a + b) = ka + kb. Développer consiste à supprimer les parenthèses en distribuant."],
+["Double distributivité","(a + b)(c + d) = ac + ad + bc + bd."],
+["Identités remarquables","(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a − b)(a + b) = a² − b²."],
+["Factoriser","Factoriser consiste à transformer une somme en produit. On peut mettre un facteur commun en évidence ou utiliser les identités remarquables."]
+],example:"3(x + 4) = 3x + 12. Inversement, 5x + 15 = 5(x + 3)."},
+{title:"Les équations du premier degré",level:"Intermédiaire",sections:[
+["Principe","Résoudre une équation, c'est trouver toutes les valeurs de l'inconnue qui rendent l'égalité vraie."],
+["Règle d'équilibre","On peut ajouter, soustraire, multiplier ou diviser les deux membres par un même nombre non nul sans changer les solutions."],
+["Méthode","Développer si nécessaire, regrouper les termes en x d'un côté, les nombres de l'autre, réduire puis diviser par le coefficient de x."]
+],example:"3x + 5 = 17 ⇒ 3x = 12 ⇒ x = 4. Vérification : 3 × 4 + 5 = 17."},
+{title:"Les inéquations",level:"Intermédiaire",sections:[
+["Définition","Une inéquation compare deux expressions avec <, >, ≤ ou ≥."],
+["Règles","Ajouter ou soustraire un même nombre conserve le sens. Multiplier ou diviser par un nombre négatif inverse le sens de l'inégalité."],
+["Ensemble solution","La solution est souvent un intervalle de nombres réels. On peut la représenter sur une droite graduée."]
+],example:"−2x < 6. En divisant par −2, on inverse le sens : x > −3."},
+{title:"Les fractions",level:"Fondamental",sections:[
+["Fraction égale","On ne change pas une fraction en multipliant ou divisant son numérateur et son dénominateur par un même nombre non nul."],
+["Addition et soustraction","On met les fractions au même dénominateur, puis on additionne ou soustrait les numérateurs."],
+["Multiplication et division","a/b × c/d = ac/bd. Pour diviser par une fraction non nulle, on multiplie par son inverse."]
+],example:"1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2."},
+{title:"Notation scientifique et puissances de 10",level:"Intermédiaire",sections:[
+["Puissances de 10","10ⁿ correspond à 1 suivi de n zéros pour n positif. 10⁻ⁿ = 1/10ⁿ."],
+["Notation scientifique","Un nombre positif s'écrit a × 10ⁿ avec 1 ≤ a < 10 et n entier relatif."],
+["Multiplier par 10ⁿ","Multiplier par 10ⁿ décale la virgule de n rangs vers la droite si n est positif ; diviser par 10ⁿ la décale vers la gauche."]
+],example:"45 000 = 4,5 × 10⁴ et 0,0032 = 3,2 × 10⁻³."}
 ]},
-{matiere:"Géométrie",chapitres:[
-{titre:"Chapitre 1 : Droites et angles",contenu:`<ul><li>Angle aigu : inférieur à 90°.</li><li>Angle droit : 90°.</li><li>Angle obtus : entre 90° et 180°.</li><li>Angle plat : 180°.</li></ul><div class="formula">Angles complémentaires : somme 90°.<br>Angles supplémentaires : somme 180°.</div>`},
-{titre:"Chapitre 2 : Les triangles",contenu:`<ul><li>Équilatéral : trois côtés égaux.</li><li>Isocèle : deux côtés égaux.</li><li>Rectangle : un angle droit.</li></ul><div class="formula">La somme des angles d'un triangle est 180°.</div>`},
-{titre:"Chapitre 3 : Les quadrilatères",contenu:`<p>Un quadrilatère possède quatre côtés. Le carré a quatre côtés égaux et quatre angles droits ; le rectangle a quatre angles droits ; le losange a quatre côtés égaux.</p><div class="formula">Somme des angles : 360°.</div>`},
-{titre:"Chapitre 4 : Le théorème de Thalès",contenu:`<p>Lorsque deux droites sécantes sont coupées par deux droites parallèles, les longueurs correspondantes sont proportionnelles.</p><div class="formula">AB/AD = AC/AE = BC/DE</div>`},
-{titre:"Chapitre 5 : Le théorème de Pythagore",contenu:`<p>Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.</p><div class="formula">BC² = AB² + AC²</div><div class="example">3²+4²=25, donc l'hypoténuse mesure 5.</div>`},
-{titre:"Chapitre 6 : Périmètres et aires",contenu:`<table><tr><th>Figure</th><th>Périmètre</th><th>Aire</th></tr><tr><td>Carré</td><td>4c</td><td>c²</td></tr><tr><td>Rectangle</td><td>2(L+l)</td><td>L×l</td></tr><tr><td>Triangle</td><td>Somme des côtés</td><td>(base×hauteur)/2</td></tr><tr><td>Disque</td><td>2πr</td><td>πr²</td></tr></table>`}
+{subject:"Géométrie",chapters:[
+{title:"Droites et angles",level:"Fondamental",sections:[
+["Vocabulaire","Deux droites sécantes se coupent en un point. Deux droites parallèles ne se rencontrent pas. Deux droites perpendiculaires forment un angle droit."],
+["Angles","Un angle aigu mesure moins de 90°, un angle droit 90°, un angle obtus entre 90° et 180°, un angle plat 180°."],
+["Angles particuliers","Deux angles complémentaires ont une somme de 90°. Deux angles supplémentaires ont une somme de 180°. Les angles opposés par le sommet sont égaux."]
+],example:"Si deux angles sont supplémentaires et que le premier mesure 65°, le second mesure 180° − 65° = 115°."},
+{title:"Les triangles",level:"Fondamental",sections:[
+["Somme des angles","La somme des mesures des trois angles d'un triangle est égale à 180°."],
+["Types de triangles","Équilatéral : trois côtés égaux. Isocèle : deux côtés égaux. Rectangle : un angle droit."],
+["Inégalité triangulaire","Dans un triangle, chaque longueur d'un côté est strictement inférieure à la somme des deux autres."]
+],example:"Un triangle a deux angles de 50° et 60°. Le troisième mesure 180° − 50° − 60° = 70°."},
+{title:"Quadrilatères et polygones",level:"Intermédiaire",sections:[
+["Quadrilatères","Un quadrilatère possède quatre côtés. Le parallélogramme a ses côtés opposés parallèles et égaux."],
+["Rectangles et losanges","Le rectangle a quatre angles droits. Le losange a quatre côtés égaux. Le carré possède les propriétés du rectangle et du losange."],
+["Polygones","La somme des angles intérieurs d'un polygone à n côtés vaut (n − 2) × 180°."]
+],example:"Pour un pentagone : (5 − 2) × 180° = 540°."},
+{title:"Périmètres et aires",level:"Fondamental",sections:[
+["Rectangle","Périmètre P = 2(L + l). Aire A = L × l."],
+["Carré","Périmètre P = 4c. Aire A = c²."],
+["Triangle et disque","Aire du triangle = (base × hauteur)/2. Aire du disque = πr² et périmètre du cercle = 2πr."]
+],example:"Un rectangle de longueur 8 cm et largeur 3 cm a une aire de 24 cm² et un périmètre de 22 cm."}
 ]},
-{matiere:"Fonctions",chapitres:[
-{titre:"Chapitre 1 : Généralités sur les fonctions",contenu:`<p>Une fonction associe à chaque nombre x de son domaine un unique nombre appelé image de x.</p><div class="formula">f : x → f(x)</div><p>Si f(2)=5, alors 5 est l'image de 2 et 2 est un antécédent de 5.</p><div class="example">f(x)=2x+1 ; f(2)=5.</div>`},
-{titre:"Chapitre 2 : Fonctions linéaires et affines",contenu:`<div class="formula">Fonction linéaire : f(x)=ax<br>Fonction affine : f(x)=ax+b</div><p>Le graphique d'une fonction linéaire ou affine est une droite.</p>`},
-{titre:"Chapitre 3 : Sens de variation",contenu:`<p>Une fonction est croissante si ses images augmentent lorsque x augmente. Elle est décroissante si ses images diminuent.</p><div class="formula">Pour f(x)=ax+b : a&gt;0 croissante ; a&lt;0 décroissante ; a=0 constante.</div>`},
-{titre:"Chapitre 4 : Les fonctions usuelles",contenu:`<h3>Fonction carré</h3><div class="formula">f(x)=x²</div><p>Elle est décroissante sur ]-∞ ; 0] et croissante sur [0 ; +∞[.</p><h3>Fonction cube</h3><div class="formula">f(x)=x³</div><p>Elle est strictement croissante sur ℝ.</p><h3>Fonction inverse</h3><div class="formula">f(x)=1/x, x≠0</div><p>Elle est décroissante sur chacun des intervalles ]-∞ ; 0[ et ]0 ; +∞[.</p>`}
+{subject:"Fonctions",chapters:[
+{title:"Notion de fonction numérique",level:"Fondamental",sections:[
+["Définition","Une fonction f associe à chaque nombre x de son ensemble de définition un unique nombre appelé image de x."],
+["Notation","On note y = f(x). x est un antécédent de y lorsque f(x) = y."],
+["Lire une image","Pour calculer l'image d'un nombre, on remplace x par ce nombre dans l'expression de la fonction."]
+],example:"Si f(x) = 2x + 3, alors f(4) = 2 × 4 + 3 = 11."},
+{title:"Images et antécédents",level:"Intermédiaire",sections:[
+["Image","L'image de a par f est le nombre f(a)."],
+["Antécédent","Un antécédent de b est un nombre x qui vérifie f(x) = b. Il peut y avoir zéro, un ou plusieurs antécédents."],
+["Tableau de valeurs","On choisit des valeurs de x, on calcule f(x), puis on présente les résultats dans un tableau."]
+],example:"Pour f(x) = x², l'image de −3 est 9. Les antécédents de 9 sont −3 et 3."},
+{title:"Fonctions linéaires et affines",level:"Intermédiaire",sections:[
+["Fonction linéaire","Une fonction linéaire est de la forme f(x) = ax. Sa représentation graphique est une droite passant par l'origine."],
+["Fonction affine","Une fonction affine est de la forme f(x) = ax + b. a est le coefficient directeur et b l'ordonnée à l'origine."],
+["Variation","Si a > 0, la fonction affine est croissante ; si a < 0, elle est décroissante ; si a = 0, elle est constante."]
+],example:"f(x) = 3x − 2 est affine. f(2) = 6 − 2 = 4."}
 ]},
-{matiere:"Statistiques",chapitres:[
-{titre:"Chapitre 1 : Vocabulaire statistique",contenu:`<ul><li>Population : ensemble étudié.</li><li>Individu : élément de la population.</li><li>Caractère : propriété étudiée.</li><li>Effectif : nombre d'individus.</li><li>Fréquence : effectif divisé par l'effectif total.</li></ul><div class="formula">Fréquence = effectif / effectif total</div>`},
-{titre:"Chapitre 2 : Moyenne, médiane et étendue",contenu:`<div class="formula">Moyenne = somme des valeurs / nombre de valeurs<br>Étendue = maximum - minimum</div><p>La médiane partage une série ordonnée en deux groupes de même effectif.</p><div class="example">Pour 2, 4, 6, 8, 10, la médiane est 6.</div>`},
-{titre:"Chapitre 3 : Représentations graphiques",contenu:`<ul><li>Diagramme en bâtons : comparer des effectifs.</li><li>Diagramme circulaire : représenter des proportions.</li><li>Histogramme : données regroupées en intervalles.</li><li>Courbe : évolution d'une grandeur.</li></ul><div class="formula">Angle = fréquence × 360°</div>`}
+{subject:"Statistiques",chapters:[
+{title:"Vocabulaire statistique",level:"Fondamental",sections:[
+["Population et caractère","La population est l'ensemble étudié. Le caractère est la propriété observée. Il peut être qualitatif ou quantitatif."],
+["Effectif et fréquence","L'effectif est le nombre d'observations. La fréquence est le quotient de l'effectif par l'effectif total."],
+["Effectif total","L'effectif total est la somme des effectifs de toutes les valeurs."]
+],example:"Dans une classe de 20 élèves, 5 portent des lunettes : fréquence = 5/20 = 0,25 = 25 %."},
+{title:"Moyenne, médiane et mode",level:"Intermédiaire",sections:[
+["Moyenne","Moyenne = somme des valeurs / nombre de valeurs. Pour une série avec effectifs : somme(valeur × effectif) / effectif total."],
+["Médiane","La médiane partage une série ordonnée en deux groupes contenant chacun au moins la moitié des valeurs."],
+["Mode","Le mode est la valeur ayant l'effectif le plus élevé."]
+],example:"Pour 2, 4, 4, 6 : moyenne = 4 ; médiane = (4 + 4)/2 = 4 ; mode = 4."},
+{title:"Représentations graphiques",level:"Fondamental",sections:[
+["Diagramme en bâtons","Il permet de comparer les effectifs ou fréquences de différentes valeurs."],
+["Diagramme circulaire","Un secteur correspondant à une fréquence f a pour angle 360° × f."],
+["Histogramme","Il représente une série regroupée en classes par des rectangles accolés."]
+],example:"Une fréquence de 25 % correspond à un angle de 360° × 0,25 = 90°."}
 ]}
 ];
 
-function afficherCours(filtre=""){
- const zone=document.getElementById("listeCours");zone.innerHTML="";let n=0;
- cours.forEach((m,mi)=>{const liste=m.chapitres.filter(c=>(m.matiere+" "+c.titre+" "+c.contenu.replace(/<[^>]*>/g,"")).toLowerCase().includes(filtre.toLowerCase()));if(!liste.length)return;
- const h=document.createElement("h3");h.textContent=(mi+1)+". "+m.matiere.toUpperCase();zone.appendChild(h);
- liste.forEach(c=>{n++;const b=document.createElement("div");b.className="lesson";const t=document.createElement("div");t.className="lesson-title";t.textContent=c.titre+" ▾";const d=document.createElement("div");d.className="lesson-content";d.innerHTML=c.contenu;t.onclick=()=>d.classList.toggle("active");b.append(t,d);zone.appendChild(b);});
- });if(!n)zone.textContent="Aucun chapitre ne correspond à ta recherche.";
+const questionBanks = {
+"Les ensembles de nombres":[
+["Le nombre −7 appartient à quel ensemble parmi les suivants ?",["ℕ","ℤ","Aucun"],1,"−7 est un entier relatif : il appartient à ℤ."],
+["Le nombre 3/5 est :",["Un entier naturel","Un rationnel","Un entier relatif"],1,"3/5 est le quotient de deux entiers avec dénominateur non nul."],
+["√2 est :",["Rationnel","Irrationnel","Entier"],1,"√2 ne peut pas s'écrire comme quotient de deux entiers."],
+["Quel ensemble contient tous les rationnels ?",["ℕ","ℤ","ℝ"],2,"ℚ est inclus dans ℝ."],
+["0 appartient à :",["ℕ et ℤ","Seulement ℤ","Aucun ensemble"],0,"Avec la convention usuelle, 0 appartient à ℕ et à ℤ."]
+],
+"Les opérations sur les nombres réels":[
+["−4 + 9 = ?",["−13","5","−5"],1,"Les signes sont différents : 9 − 4 = 5."],
+["(−3) × (−5) = ?",["−15","15","8"],1,"Le produit de deux nombres négatifs est positif."],
+["18 ÷ (−3) = ?",["6","−6","−15"],1,"Les signes sont différents : le quotient est négatif."],
+["12 − 2 × 4 = ?",["40","4","16"],1,"La multiplication est prioritaire : 12 − 8 = 4."],
+["(12 − 2) × 4 = ?",["40","4","48"],0,"On calcule d'abord la parenthèse : 10 × 4 = 40."]
+],
+"Puissances et racines carrées":[
+["2³ vaut :",["6","8","9"],1,"2³ = 2 × 2 × 2 = 8."],
+["√81 vaut :",["8","9","10"],1,"9² = 81."],
+["3² × 3³ = ?",["3⁵","3⁶","3"],0,"On additionne les exposants : 3⁵."],
+["5⁰ vaut (5 non nul) :",["0","1","5"],1,"Tout nombre non nul à la puissance 0 vaut 1."],
+["√(7²) vaut :",["−7","7","49"],1,"La racine carrée principale est positive : |7| = 7."]
+],
+"Développement et factorisation":[
+["Développer 2(x + 3) donne :",["2x + 3","2x + 6","x + 6"],1,"On distribue 2 : 2x + 6."],
+["Factoriser 4x + 12 donne :",["4(x + 3)","4(x + 12)","x(4 + 12)"],0,"Le facteur commun est 4."],
+["(x + 2)² vaut :",["x² + 4","x² + 2x + 4","x² + 4x + 4"],2,"Identité : (a+b)² = a²+2ab+b²."],
+["(x − 5)(x + 5) vaut :",["x² − 25","x² + 25","x² − 10x + 25"],0,"Produit de deux conjugués : x² − 5²."],
+["Développer 3(2x − 1) donne :",["6x − 1","6x − 3","5x"],1,"3 × 2x − 3 × 1 = 6x − 3."]
+],
+"Les équations du premier degré":[
+["La solution de x + 4 = 10 est :",["4","6","14"],1,"On soustrait 4 : x = 6."],
+["La solution de 3x = 21 est :",["7","18","24"],0,"On divise les deux membres par 3."],
+["La solution de 2x − 5 = 9 est :",["2","7","14"],1,"2x = 14 donc x = 7."],
+["La solution de 5x + 1 = 1 est :",["1","0","−1"],1,"5x = 0 donc x = 0."],
+["Si 4x = 12, x vaut :",["3","8","16"],0,"12 divisé par 4 donne 3."]
+],
+"Les inéquations":[
+["En ajoutant 3 aux deux membres de x < 5, on obtient :",["x < 8","x > 8","x < 2"],0,"Ajouter le même nombre conserve le sens."],
+["En multipliant −2 < 3 par −1, on obtient :",["2 < −3","2 > −3","−2 > 3"],1,"Multiplier par un négatif inverse le sens."],
+["La solution de x + 2 ≥ 7 est :",["x ≥ 5","x ≤ 5","x ≥ 9"],0,"On soustrait 2 : x ≥ 5."],
+["La solution de 2x < 8 est :",["x < 4","x > 4","x < 6"],0,"On divise par 2 positif."],
+["La solution de −3x > 6 est :",["x > −2","x < −2","x > 2"],1,"Division par −3 : on inverse le sens."]
+],
+"Les fractions":[
+["1/2 + 1/2 vaut :",["1","1/4","2"],0,"1/2 + 1/2 = 2/2 = 1."],
+["2/3 × 3/4 vaut :",["1/2","5/7","6/7"],0,"6/12 se simplifie en 1/2."],
+["3/5 − 1/5 vaut :",["2/5","4/5","2/10"],0,"Même dénominateur : (3−1)/5."],
+["L'inverse de 4/7 est :",["4/7","7/4","−7/4"],1,"On échange numérateur et dénominateur."],
+["2/3 ÷ 4/5 vaut :",["8/15","5/6","6/5"],1,"2/3 × 5/4 = 10/12 = 5/6."]
+],
+"Notation scientifique et puissances de 10":[
+["10³ vaut :",["100","1 000","10 000"],1,"10³ = 1 000."],
+["0,004 en notation scientifique est :",["4 × 10⁻³","4 × 10³","0,4 × 10⁻²"],0,"On déplace la virgule de trois rangs vers la droite."],
+["6,2 × 10² vaut :",["62","620","6200"],1,"On déplace la virgule de deux rangs vers la droite."],
+["10⁻² vaut :",["100","0,1","0,01"],2,"10⁻² = 1/100 = 0,01."],
+["35 000 en notation scientifique est :",["35 × 10³","3,5 × 10⁴","3,5 × 10³"],1,"Le nombre devant la puissance doit être entre 1 inclus et 10 exclu."]
+],
+"Droites et angles":[
+["Un angle droit mesure :",["45°","90°","180°"],1,"Un angle droit mesure 90°."],
+["Un angle plat mesure :",["90°","180°","360°"],1,"Un angle plat mesure 180°."],
+["Le complémentaire de 35° vaut :",["55°","145°","65°"],0,"90° − 35° = 55°."],
+["Le supplémentaire de 120° vaut :",["60°","70°","240°"],0,"180° − 120° = 60°."],
+["Deux angles opposés par le sommet sont :",["Supplémentaires toujours","Égaux","Complémentaires toujours"],1,"Les angles opposés par le sommet ont la même mesure."]
+],
+"Les triangles":[
+["La somme des angles d'un triangle vaut :",["90°","180°","360°"],1,"La somme est toujours 180°."],
+["Un triangle équilatéral a :",["Deux côtés égaux","Trois côtés égaux","Un angle droit"],1,"Ses trois côtés sont égaux."],
+["Un triangle rectangle possède :",["Un angle de 90°","Deux angles droits","Un angle de 180°"],0,"Il possède un angle droit."],
+["Deux angles valent 50° et 60°. Le troisième vaut :",["70°","80°","90°"],0,"180 − 50 − 60 = 70°."],
+["Un triangle isocèle a au moins :",["Deux côtés égaux","Trois angles droits","Deux angles obtus"],0,"Un triangle isocèle possède deux côtés égaux."]
+],
+"Quadrilatères et polygones":[
+["Un quadrilatère possède :",["3 côtés","4 côtés","5 côtés"],1,"Le préfixe quadri signifie quatre."],
+["Un carré possède :",["4 côtés égaux et 4 angles droits","Seulement 2 côtés égaux","Aucun angle droit"],0,"Le carré est à la fois rectangle et losange."],
+["La somme des angles d'un quadrilatère vaut :",["180°","360°","540°"],1,"(4−2) × 180° = 360°."],
+["Un rectangle a :",["4 angles droits","4 côtés toujours égaux","3 côtés"],0,"La propriété caractéristique est ses quatre angles droits."],
+["La somme des angles d'un pentagone vaut :",["360°","540°","720°"],1,"(5−2) × 180° = 540°."]
+],
+"Périmètres et aires":[
+["Aire d'un rectangle 5 cm × 3 cm :",["8 cm²","15 cm²","16 cm²"],1,"A = longueur × largeur = 15 cm²."],
+["Périmètre d'un carré de côté 4 cm :",["8 cm","16 cm","16 cm²"],1,"P = 4 × 4 = 16 cm."],
+["Aire d'un triangle de base 6 et hauteur 4 :",["24","12","10"],1,"A = (6 × 4)/2 = 12."],
+["Aire d'un disque de rayon 2 :",["2π","4π","8π"],1,"A = πr² = 4π."],
+["Périmètre d'un rectangle 7 cm par 2 cm :",["9 cm","14 cm","18 cm"],2,"P = 2(7+2) = 18 cm."]
+],
+"Notion de fonction numérique":[
+["Si f(x)=2x, f(3) vaut :",["5","6","9"],1,"f(3) = 2 × 3 = 6."],
+["Dans f(x), x désigne généralement :",["L'image","La variable","Le résultat uniquement"],1,"x est la variable ou l'antécédent."],
+["Si f(x)=x+4, f(0) vaut :",["0","4","−4"],1,"f(0)=0+4=4."],
+["Une fonction associe à chaque x de son domaine :",["Une unique image","Toujours deux images","Aucune image"],0,"C'est la définition d'une fonction."],
+["Si f(x)=3x−1, f(2) vaut :",["5","6","7"],0,"3×2−1 = 5."]
+],
+"Images et antécédents":[
+["Pour f(x)=x², l'image de 3 est :",["6","9","3"],1,"3² = 9."],
+["Pour f(x)=x², les antécédents de 16 sont :",["4 seulement","−4 et 4","8 et 2"],1,"(−4)² = 16 et 4² = 16."],
+["Si f(2)=7, l'image de 2 est :",["2","7","9"],1,"Par définition, f(2) est l'image de 2."],
+["Si f(x)=2x+1, un antécédent de 9 est :",["4","5","8"],0,"2x+1=9 donc x=4."],
+["Pour f(x)=x−3, f(5) vaut :",["8","2","15"],1,"5−3 = 2."]
+],
+"Fonctions linéaires et affines":[
+["Une fonction linéaire s'écrit :",["ax+b","ax","a/x"],1,"Une fonction linéaire est de la forme f(x)=ax."],
+["Dans f(x)=3x+2, l'ordonnée à l'origine vaut :",["3","2","5"],1,"Le terme constant b vaut 2."],
+["La droite d'une fonction linéaire passe par :",["(0;0)","(1;0) toujours","(0;1) toujours"],0,"f(0)=0."],
+["Si le coefficient directeur est positif, la fonction affine est :",["Décroissante","Croissante","Constante"],1,"Un coefficient directeur positif donne une fonction croissante."],
+["Pour f(x)=−2x+1, f(1) vaut :",["−1","3","1"],0,"−2×1+1 = −1."]
+],
+"Vocabulaire statistique":[
+["L'effectif total est :",["La somme des effectifs","La plus grande valeur","La moyenne"],0,"On additionne les effectifs."],
+["Une fréquence se calcule par :",["Effectif / total","Total / effectif","Valeur × total"],0,"Fréquence = effectif de la catégorie / effectif total."],
+["Une fréquence de 0,4 correspond à :",["4 %","40 %","400 %"],1,"0,4 × 100 = 40 %."],
+["La taille des élèves est un caractère :",["Quantitatif","Qualitatif","Sans valeur"],0,"La taille est une mesure numérique."],
+["La couleur préférée est un caractère :",["Quantitatif","Qualitatif","Continu"],1,"La couleur est une catégorie."]
+],
+"Moyenne, médiane et mode":[
+["La moyenne de 2, 4 et 6 vaut :",["3","4","6"],1,"(2+4+6)/3 = 4."],
+["La médiane de 1, 3, 5 est :",["1","3","5"],1,"La valeur centrale de la série ordonnée est 3."],
+["Le mode est :",["La plus petite valeur","La valeur la plus fréquente","La moyenne"],1,"Le mode a l'effectif le plus élevé."],
+["La moyenne de 10 et 14 vaut :",["12","24","10"],0,"(10+14)/2 = 12."],
+["La médiane de 2, 4, 6, 8 vaut :",["4","5","6"],1,"Avec 4 valeurs, on fait la moyenne des deux valeurs centrales : (4+6)/2."]
+],
+"Représentations graphiques":[
+["Un diagramme en bâtons sert surtout à :",["Comparer des catégories/valeurs","Calculer une racine","Résoudre une équation"],0,"Il compare visuellement les effectifs ou fréquences."],
+["Un cercle complet mesure :",["180°","270°","360°"],2,"Un tour complet correspond à 360°."],
+["Une fréquence de 50 % correspond à un angle de :",["90°","180°","270°"],1,"360 × 0,5 = 180°."],
+["Un histogramme représente souvent :",["Des données regroupées en classes","Des angles uniquement","Des équations"],0,"Les rectangles représentent les classes."],
+["Un diagramme circulaire représente :",["Des parts d'un tout","Une droite","Un tableau de signes"],0,"Chaque secteur représente une proportion du total."]
+]
+};
+const chapterList=lessons.flatMap(s=>s.chapters.map(c=>({subject:s.subject,title:c.title})));
+let trainingQuestions=[],trainingIndex=0,trainingScore=0,examQuestions=[],examAnswers=[],examStart=0,examTimer=null;
+const $=id=>document.getElementById(id);
+function renderCourses(){
+ const root=$("courseLibrary");root.innerHTML="";
+ lessons.forEach((s,si)=>{const h=document.createElement("h3");h.className="subject-title";h.textContent=(si+1)+". "+s.subject;root.appendChild(h);
+ s.chapters.forEach((c,ci)=>{const d=document.createElement("details");d.className="chapter";d.dataset.search=(s.subject+" "+c.title+" "+c.sections.map(x=>x.join(" ")).join(" ")).toLowerCase();
+ const sum=document.createElement("summary");sum.textContent="Chapitre "+(ci+1)+" : "+c.title;d.appendChild(sum);
+ const body=document.createElement("div");body.className="chapter-body";body.innerHTML='<span class="pill">'+c.level+'</span>';
+ c.sections.forEach(([title,txt])=>{const h4=document.createElement("h4");h4.textContent=title;const p=document.createElement("p");p.textContent=txt;body.append(h4,p)});
+ const ex=document.createElement("div");ex.className="example";ex.innerHTML="<b>Exemple expliqué</b><br>"+escapeHTML(c.example);body.appendChild(ex);
+ const b=document.createElement("button");b.className="teal";b.textContent="S'entraîner sur ce chapitre";b.onclick=()=>{ $("trainingChapter").value=c.title;startTraining();location.hash="entrainement";};body.appendChild(b);
+ d.appendChild(body);root.appendChild(d);
+ });});
 }
-
-/* BANQUE GÉNÉRALE DE RÉVISION */
-const exercices=[
-{matiere:"Algèbre",q:"Le nombre -7 appartient à quel ensemble ?",o:["ℕ","ℤ","ℕ uniquement"],a:1,e:"-7 est un entier relatif : il appartient à ℤ."},
-{matiere:"Algèbre",q:"Calculer 4 + 3 × 5.",o:["35","19","23"],a:1,e:"On effectue d'abord 3 × 5 = 15, puis 4 + 15 = 19."},
-{matiere:"Algèbre",q:"Développer 2(x + 5).",o:["2x + 5","2x + 10","x + 10"],a:1,e:"2(x + 5) = 2x + 10."},
-{matiere:"Algèbre",q:"Factoriser 4x + 12.",o:["4(x + 3)","4(x + 12)","x(4 + 12)"],a:0,e:"Le facteur commun est 4."},
-{matiere:"Algèbre",q:"Résoudre 3x + 6 = 15.",o:["x = 2","x = 3","x = 5"],a:1,e:"3x = 9, donc x = 3."},
-{matiere:"Algèbre",q:"Combien vaut 2³ ?",o:["6","8","9"],a:1,e:"2³ = 2 × 2 × 2 = 8."},
-{matiere:"Algèbre",q:"Calculer 5² × 5³.",o:["5⁵","5⁶","5¹"],a:0,e:"On additionne les exposants : 5⁵."},
-{matiere:"Algèbre",q:"Calculer √144.",o:["10","12","14"],a:1,e:"12² = 144."},
-{matiere:"Algèbre",q:"Développer (x + 3)².",o:["x² + 9","x² + 6x + 9","x² + 3x + 9"],a:1,e:"(a+b)² = a²+2ab+b²."},
-{matiere:"Algèbre",q:"Factoriser x² - 25.",o:["(x - 5)²","(x + 5)²","(x - 5)(x + 5)"],a:2,e:"Différence de deux carrés."},
-{matiere:"Algèbre",q:"Résoudre 5x - 10 = 0.",o:["x = 2","x = -2","x = 5"],a:0,e:"5x=10, donc x=2."},
-{matiere:"Algèbre",q:"Résoudre 2x + 1 > 7.",o:["x > 3","x < 3","x > 4"],a:0,e:"2x>6, donc x>3."},
-{matiere:"Algèbre",q:"Simplifier 12/18.",o:["3/4","2/3","6/9"],a:1,e:"On divise par 6 : 12/18=2/3."},
-{matiere:"Algèbre",q:"Calculer 1/2 + 1/3.",o:["2/5","5/6","1/6"],a:1,e:"3/6+2/6=5/6."},
-{matiere:"Algèbre",q:"Calculer 2/3 × 3/4.",o:["1/2","5/7","6/7"],a:0,e:"6/12=1/2."},
-{matiere:"Algèbre",q:"Calculer 2/3 ÷ 4/5.",o:["8/15","5/6","6/5"],a:1,e:"2/3×5/4=10/12=5/6."},
-{matiere:"Algèbre",q:"Écrire 45 000 en notation scientifique.",o:["45×10³","4,5×10⁴","4,5×10³"],a:1,e:"Le coefficient doit être compris entre 1 et 10."},
-{matiere:"Algèbre",q:"Calculer 10⁻².",o:["100","0,1","0,01"],a:2,e:"10⁻²=1/100=0,01."},
-{matiere:"Algèbre",q:"La solution de 4x=20 est :",o:["4","5","16"],a:1,e:"x=20/4=5."},
-{matiere:"Algèbre",q:"Quelle est la valeur de (-3)² ?",o:["-9","9","-6"],a:1,e:"(-3)×(-3)=9."},
-{matiere:"Algèbre",q:"Calculer 7 - 2 × 3.",o:["15","1","5"],a:1,e:"7-6=1."},
-{matiere:"Algèbre",q:"Développer 3(2x - 4).",o:["6x - 12","5x - 4","6x - 4"],a:0,e:"On distribue 3."},
-{matiere:"Algèbre",q:"Quel nombre est irrationnel ?",o:["0,5","√2","3/4"],a:1,e:"√2 ne s'écrit pas comme quotient de deux entiers."},
-{matiere:"Algèbre",q:"Calculer 3² + 4².",o:["25","49","12"],a:0,e:"9+16=25."},
-{matiere:"Géométrie",q:"Un angle droit mesure :",o:["45°","90°","180°"],a:1,e:"Un angle droit mesure 90°."},
-{matiere:"Géométrie",q:"La somme des angles d'un triangle vaut :",o:["90°","180°","360°"],a:1,e:"La somme vaut 180°."},
-{matiere:"Géométrie",q:"Un triangle à trois côtés égaux est :",o:["Isocèle","Rectangle","Équilatéral"],a:2,e:"Il est équilatéral."},
-{matiere:"Géométrie",q:"Un angle de 120° est :",o:["Aigu","Obtus","Droit"],a:1,e:"Il est compris entre 90° et 180°."},
-{matiere:"Géométrie",q:"La somme des angles d'un quadrilatère vaut :",o:["180°","270°","360°"],a:2,e:"La somme vaut 360°."},
-{matiere:"Géométrie",q:"Dans un triangle rectangle de côtés 3 et 4, l'hypoténuse vaut :",o:["5","6","7"],a:0,e:"√(3²+4²)=5."},
-{matiere:"Géométrie",q:"L'aire d'un rectangle 8 par 3 vaut :",o:["11","22","24"],a:2,e:"8×3=24."},
-{matiere:"Géométrie",q:"Deux angles complémentaires ont une somme de :",o:["90°","180°","360°"],a:0,e:"Ils totalisent 90°."},
-{matiere:"Géométrie",q:"Le périmètre d'un carré de côté 5 cm est :",o:["10 cm","20 cm","25 cm"],a:1,e:"4×5=20 cm."},
-{matiere:"Géométrie",q:"Pythagore s'applique dans :",o:["Un triangle quelconque","Un triangle rectangle","Un cercle"],a:1,e:"Il s'applique dans un triangle rectangle."},
-{matiere:"Fonctions",q:"Si f(x)=2x+3, calculer f(4).",o:["8","11","14"],a:1,e:"2×4+3=11."},
-{matiere:"Fonctions",q:"Si f(x)=5x, calculer f(3).",o:["8","15","20"],a:1,e:"5×3=15."},
-{matiere:"Fonctions",q:"f(x)=4x+2 est :",o:["Croissante","Décroissante","Constante"],a:0,e:"Son coefficient directeur est positif."},
-{matiere:"Fonctions",q:"f(x)=-2x+1 est :",o:["Croissante","Décroissante","Constante"],a:1,e:"Son coefficient directeur est négatif."},
-{matiere:"Fonctions",q:"Le domaine de 1/x est :",o:["ℝ","ℝ privé de 0","[0 ; +∞["],a:1,e:"La division par zéro est impossible."},
-{matiere:"Fonctions",q:"Calculer √81.",o:["8","9","10"],a:1,e:"9²=81."},
-{matiere:"Fonctions",q:"Si f(x)=x², calculer f(-3).",o:["-9","6","9"],a:2,e:"(-3)²=9."},
-{matiere:"Fonctions",q:"f(x)=7 est :",o:["Croissante","Décroissante","Constante"],a:2,e:"Toutes les images valent 7."},
-{matiere:"Fonctions",q:"Si f(x)=3x-2, calculer f(2).",o:["4","6","8"],a:0,e:"6-2=4."},
-{matiere:"Fonctions",q:"La représentation graphique d'une fonction affine est :",o:["Un cercle","Une droite","Une parabole"],a:1,e:"C'est une droite."},
-{matiere:"Statistiques",q:"Moyenne de 4, 6 et 8 :",o:["5","6","7"],a:1,e:"18/3=6."},
-{matiere:"Statistiques",q:"L'étendue est :",o:["Maximum - minimum","Somme des valeurs","Valeur centrale"],a:0,e:"Maximum moins minimum."},
-{matiere:"Statistiques",q:"Médiane de 2, 4, 6, 8, 10 :",o:["4","6","8"],a:1,e:"La valeur centrale est 6."},
-{matiere:"Statistiques",q:"15 filles sur 30 élèves représentent :",o:["25 %","50 %","75 %"],a:1,e:"15/30=0,5=50 %."},
-{matiere:"Statistiques",q:"Quel graphique représente des proportions ?",o:["Diagramme circulaire","Une équation","Une droite graduée"],a:0,e:"Le diagramme circulaire représente des parts."},
-{matiere:"Statistiques",q:"Moyenne de 5, 10 et 15 :",o:["5","10","15"],a:1,e:"30/3=10."},
-{matiere:"Statistiques",q:"L'effectif total est :",o:["La somme des effectifs","La plus petite valeur","La moyenne"],a:0,e:"On additionne les effectifs."},
-{matiere:"Statistiques",q:"Une fréquence de 0,25 correspond à :",o:["2,5 %","25 %","250 %"],a:1,e:"0,25×100=25 %."},
-{matiere:"Statistiques",q:"Étendue de 4, 7, 9, 12 :",o:["8","9","12"],a:0,e:"12-4=8."},
-{matiere:"Statistiques",q:"Un secteur représentant 50 % d'un disque vaut :",o:["90°","180°","360°"],a:1,e:"0,5×360°=180°."}
-];
-
-/* 50 questions dédiées au chapitre 1 d'Algèbre : ensembles de nombres.
-   Les 15 premières sont faciles, les 20 suivantes intermédiaires,
-   les 15 dernières difficiles. */
-const banqueEnsembles=[
-["Facile","Quel est le plus petit ensemble de la liste contenant 4 ?",["ℕ","ℤ","ℝ"],0,"4 est un entier naturel : 4 ∈ ℕ."],
-["Facile","Le nombre -3 appartient à :",["ℕ","ℤ","ℕ seulement"],1,"-3 est un entier relatif : -3 ∈ ℤ."],
-["Facile","Le nombre 2,5 appartient à :",["𝔻","ℕ seulement","Aucun ensemble"],0,"2,5 est un nombre décimal."],
-["Facile","Le nombre 0 appartient à :",["ℕ","ℤ","Les deux"],2,"0 appartient à ℕ et à ℤ."],
-["Facile","Le nombre 7/2 est égal à :",["3,5","3,2","2,7"],0,"7/2=3,5 : c'est un nombre décimal."],
-["Facile","Quel symbole signifie « appartient à » ?",["⊂","∈","="],1,"Le symbole ∈ signifie appartient à."],
-["Facile","Quel symbole signifie « est inclus dans » ?",["⊂","∈","≠"],0,"Le symbole ⊂ exprime l'inclusion entre ensembles."],
-["Facile","Le nombre -8 est :",["Naturel","Entier relatif","Positif"],1,"-8 est un entier relatif négatif."],
-["Facile","Le nombre 0,75 est :",["Décimal","Entier naturel","Irrationnel"],0,"0,75 a une écriture décimale finie."],
-["Facile","Le nombre 12 appartient à :",["ℕ","ℤ","ℚ et ℝ également"],0,"12 est naturel et appartient aussi aux ensembles plus grands."],
-["Facile","Lequel est un nombre positif ?",["-2","0","5"],2,"5 est strictement positif."],
-["Facile","Lequel est un entier relatif négatif ?",["-6","0,6","6"],0,"-6 est un entier relatif négatif."],
-["Facile","Le nombre 1/4 est égal à :",["0,25","0,4","2,5"],0,"1/4=0,25."],
-["Facile","Quel nombre est un entier naturel ?",["-1","9","1,5"],1,"9 est un entier naturel."],
-["Facile","Tous les nombres naturels sont-ils réels ?",["Oui","Non","Seulement les nombres pairs"],0,"ℕ est inclus dans ℝ."],
-["Intermédiaire","Quelle chaîne d'inclusions est correcte ?",["ℕ⊂ℤ⊂𝔻⊂ℚ⊂ℝ","ℝ⊂ℚ⊂ℤ","ℤ⊂ℕ⊂ℝ"],0,"Les naturels sont inclus dans les entiers, puis les décimaux, rationnels et réels."],
-["Intermédiaire","Le nombre -2,75 appartient au plus petit ensemble parmi :",["ℤ","𝔻","ℕ"],1,"-2,75 est décimal mais pas entier."],
-["Intermédiaire","Le nombre 5/3 appartient à :",["𝔻","ℚ","ℕ"],1,"5/3 est rationnel, mais son écriture décimale est périodique."],
-["Intermédiaire","Le nombre √9 appartient au plus petit ensemble :",["ℕ","𝔻 seulement","Irrationnels"],0,"√9=3, donc il est naturel."],
-["Intermédiaire","Le nombre √2 est :",["Rationnel","Irrationnel réel","Entier"],1,"√2 est réel mais ne peut pas s'écrire comme fraction d'entiers."],
-["Intermédiaire","Le nombre -12/4 est égal à :",["-3","3","-4"],0,"-12/4=-3, qui est un entier relatif."],
-["Intermédiaire","Lequel n'appartient pas à ℤ ?",["-4","0","2,3"],2,"2,3 n'est pas un entier."],
-["Intermédiaire","Le nombre 0,125 appartient à :",["𝔻","ℤ","ℕ"],0,"Son écriture décimale est finie."],
-["Intermédiaire","Le nombre 3,14159 est :",["Forcément entier","Décimal","Naturel"],1,"Toute écriture décimale finie représente un nombre décimal."],
-["Intermédiaire","Le nombre 1,333... avec 3 périodique est :",["Rationnel","Irrationnel","Entier naturel"],0,"1,333...=4/3 : il est rationnel."],
-["Intermédiaire","Si a ∈ ℕ, alors nécessairement :",["a ∈ ℤ","a est négatif","a ∉ ℝ"],0,"ℕ⊂ℤ, donc tout naturel est entier relatif."],
-["Intermédiaire","Quel nombre est rationnel mais non décimal ?",["1/3","0,25","-7"],0,"1/3 a une écriture décimale illimitée périodique."],
-["Intermédiaire","Le nombre -0,4 appartient à :",["𝔻","ℕ","ℤ seulement"],0,"-0,4 est décimal."],
-["Intermédiaire","Lequel est un réel qui n'est pas rationnel ?",["√5","3/7","-2"],0,"√5 est irrationnel."],
-["Intermédiaire","Le nombre 2⁻¹ est égal à :",["2","1/2","-2"],1,"2⁻¹=1/2."],
-["Intermédiaire","Lequel est un entier relatif mais pas naturel ?",["-5","5","0"],0,"-5 est entier relatif négatif, donc non naturel."],
-["Intermédiaire","Le nombre 6/3 appartient au plus petit ensemble :",["ℕ","𝔻 sans ℕ","ℚ sans ℤ"],0,"6/3=2, donc il est naturel."],
-["Intermédiaire","Si x= -1,25, alors x appartient à :",["𝔻","ℕ","ℤ"],0,"-1,25 est un nombre décimal."],
-["Intermédiaire","Le nombre π appartient à :",["ℚ","ℝ","ℤ"],1,"π est un réel irrationnel."],
-["Intermédiaire","Lequel est faux ?",["ℕ⊂ℤ","ℤ⊂ℚ","ℝ⊂ℚ"],2,"C'est ℚ qui est inclus dans ℝ, et non l'inverse."],
-["Difficile","Quel est le plus petit ensemble contenant -7/2 ?",["ℤ","𝔻","ℕ"],1,"-7/2=-3,5 : c'est décimal, mais pas entier."],
-["Difficile","Quel est le plus petit ensemble contenant 0,121212... périodique ?",["𝔻","ℚ","ℤ"],1,"Une décimale périodique est rationnelle, mais pas nécessairement décimale."],
-["Difficile","Le nombre √16 - 5 appartient au plus petit ensemble :",["ℕ","ℤ","𝔻"],1,"√16-5=4-5=-1 : entier relatif."],
-["Difficile","Le nombre (√3)² appartient à :",["ℕ","Irrationnels","Non réels"],0,"(√3)²=3, qui est naturel."],
-["Difficile","Quel nombre est rationnel et non entier ?",["-9/3","7/4","√4"],1,"7/4=1,75 est rationnel mais pas entier."],
-["Difficile","Si x∈𝔻, alors x appartient toujours à :",["ℚ et ℝ","ℕ uniquement","ℤ uniquement"],0,"𝔻⊂ℚ⊂ℝ."],
-["Difficile","Quel nombre n'est pas rationnel ?",["0,333...","√7","-11/2"],1,"√7 est irrationnel."],
-["Difficile","Le nombre -√25 appartient au plus petit ensemble :",["ℕ","ℤ","Irrationnels"],1,"-√25=-5, donc entier relatif."],
-["Difficile","Lequel est un décimal négatif ?",["-13/4","-1/3","-√2"],0,"-13/4=-3,25 : écriture décimale finie."],
-["Difficile","Le nombre 0,010010001... (sans période régulière) est présenté comme :",["Naturel","Rationnel","Irrationnel"],2,"Une écriture non périodique et illimitée est irrationnelle."],
-["Difficile","Quelle affirmation est toujours vraie ?",["Tout rationnel est entier","Tout entier est décimal","Tout réel est rationnel"],1,"Tout entier peut s'écrire avec une partie décimale nulle : ℤ⊂𝔻."],
-["Difficile","Le nombre 2 - √4 appartient à :",["ℕ","ℤ négatif","Irrationnels"],0,"2-2=0, et 0 appartient à ℕ."],
-["Difficile","Le nombre 7/20 appartient au plus petit ensemble :",["ℤ","𝔻","ℕ"],1,"7/20=0,35 : nombre décimal."],
-["Difficile","Lequel est un rationnel non décimal ?",["2/9","0,125","-6"],0,"2/9=0,222... périodique : rationnel non décimal."],
-["Difficile","Si x∈ℤ, laquelle est nécessairement vraie ?",["x∈ℕ","x∈𝔻","x>0"],1,"Tout entier relatif est un nombre décimal."],
-["Difficile","Le nombre √(1/4) est :",["1/2","1/4","2"],0,"La racine carrée principale de 1/4 est 1/2."]
-].map((q,i)=>({matiere:"Algèbre",chapitre:"Chapitre 1 : Les ensembles de nombres",niveau:q[0],q:q[1],o:q[2],a:q[3],e:q[4]}));
-
-/* Questions génériques pour les autres chapitres : elles sont filtrées par matière.
-   La banque spécifique de 50 questions est utilisée pour le chapitre 1 d'Algèbre. */
-function melanger(tab){const c=[...tab];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;}
-function actualiserChapitres(){
- const mat=document.getElementById("matiereTraining").value;
- const sel=document.getElementById("chapitreTraining");sel.innerHTML="";
- const obj=cours.find(x=>x.matiere===mat);
- obj.chapitres.forEach((c,i)=>{const op=document.createElement("option");op.value=c.titre;op.textContent=c.titre;sel.appendChild(op);});
-}
-let selectionTraining=[];
-function demarrerEntrainement(){
- const mat=document.getElementById("matiereTraining").value, chap=document.getElementById("chapitreTraining").value;
- const niveau=document.getElementById("niveauTraining").value, nb=Number(document.getElementById("nombreTraining").value);
- let banque;
- if(mat==="Algèbre" && chap==="Chapitre 1 : Les ensembles de nombres")banque=banqueEnsembles;
- else banque=exercices.filter(q=>q.matiere===mat).map(q=>({...q,niveau:"Tous"}));
- if(niveau!=="Tous")banque=banque.filter(q=>q.niveau===niveau || q.niveau==="Tous");
- if(!banque.length){alert("Aucune question disponible pour cette sélection. Choisis « Tous les niveaux » ou un autre chapitre.");return;}
- selectionTraining=melanger(banque).slice(0,Math.min(nb,banque.length));
- afficherQuestionsTraining();
- document.getElementById("corrigerTraining").classList.remove("hidden");
- document.getElementById("resultatEntrainement").textContent="";
- document.getElementById("infoTraining").textContent="Entraînement lancé : "+selectionTraining.length+" question(s). "+(banque.length<nb?"Cette sélection contient "+banque.length+" question(s) disponible(s).":"");
-}
-function afficherQuestionsTraining(){
- const zone=document.getElementById("zoneExercices");zone.innerHTML="";
- selectionTraining.forEach((q,i)=>{
-  const b=document.createElement("div");b.className="exercise";const titre=document.createElement("b");
-  titre.textContent=(i+1)+". "+(q.niveau?"["+q.niveau+"] ":"")+q.q;b.appendChild(titre);
-  q.o.forEach((o,j)=>{const l=document.createElement("label"),r=document.createElement("input");r.type="radio";r.name="train_"+i;r.value=j;l.append(r,document.createTextNode(" "+o));b.appendChild(l);});
-  const res=document.createElement("div");res.className="result";b.appendChild(res);zone.appendChild(b);
- });
-}
-function corrigerEntrainement(){
- if(!selectionTraining.length)return;
- const blocs=document.querySelectorAll("#zoneExercices .exercise");let score=0;
- blocs.forEach((b,i)=>{const q=selectionTraining[i],choix=b.querySelector("input:checked"),res=b.querySelector(".result");if(choix&&Number(choix.value)===q.a){score++;res.className="result correct";res.textContent="✓ Bonne réponse ! "+q.e;}else{res.className="result incorrect";res.textContent="✗ Bonne réponse : "+q.o[q.a]+". "+q.e;}});
- const note=Math.round(score/selectionTraining.length*2000)/100;
- document.getElementById("resultatEntrainement").textContent="Résultat : "+score+"/"+selectionTraining.length+" bonnes réponses, soit "+note+"/20.";
- enregistrerResultat({matiere:document.getElementById("matiereTraining").value+" — "+document.getElementById("chapitreTraining").value+" (entraînement)",note,bonnes:score,total:selectionTraining.length,date:new Date().toLocaleString("fr-FR")});
-}
-function reinitialiserEntrainement(){selectionTraining=[];document.getElementById("zoneExercices").innerHTML="";document.getElementById("resultatEntrainement").textContent="";document.getElementById("corrigerTraining").classList.add("hidden");document.getElementById("infoTraining").textContent="Sélectionne tes paramètres puis commence."}
-
-/* ÉVALUATIONS CHRONOMÉTRÉES */
-let questionsActuelles=[],sujetActuel="",tempsRestant=0,intervalle=null,evaluationActive=false;
-function demarrerEvaluation(matiere){
- if(evaluationActive){if(!confirm("Une évaluation est déjà en cours. La remplacer ?"))return;clearInterval(intervalle);}
- sujetActuel=matiere;let disponibles=matiere==="Générale"?exercices:exercices.filter(q=>q.matiere===matiere);
- questionsActuelles=melanger(disponibles).slice(0,Math.min(10,disponibles.length));tempsRestant=matiere==="Générale"?600:360;evaluationActive=true;
- document.getElementById("evalOptions").style.display="none";document.getElementById("examResult").style.display="none";document.getElementById("examArea").style.display="block";
- document.getElementById("examTitle").textContent="Évaluation : "+matiere;document.getElementById("examProgress").textContent=questionsActuelles.length+" questions";afficherQuestions();afficherTemps();
- intervalle=setInterval(()=>{tempsRestant--;afficherTemps();if(tempsRestant<=0)terminerEvaluation(true);},1000);document.getElementById("examArea").scrollIntoView({behavior:"smooth"});
-}
-function afficherQuestions(){const z=document.getElementById("questionsContainer");z.innerHTML="";questionsActuelles.forEach((q,i)=>{const b=document.createElement("div");b.className="question";const h=document.createElement("h4");h.textContent=(i+1)+". "+q.q;b.appendChild(h);q.o.forEach((o,j)=>{const l=document.createElement("label"),r=document.createElement("input");r.type="radio";r.name="question_"+i;r.value=j;l.append(r,document.createTextNode(" "+o));b.appendChild(l);});z.appendChild(b);});}
-function afficherTemps(){document.getElementById("timer").textContent=String(Math.floor(tempsRestant/60)).padStart(2,"0")+":"+String(tempsRestant%60).padStart(2,"0");}
-function terminerEvaluation(finTemps=false){
- if(!evaluationActive)return;if(!finTemps&&!confirm("Veux-tu vraiment terminer cette évaluation ?"))return;clearInterval(intervalle);evaluationActive=false;let score=0;const z=document.getElementById("corrections");z.innerHTML="";
- questionsActuelles.forEach((q,i)=>{const c=document.querySelector('input[name="question_'+i+'"]:checked'),r=c?Number(c.value):-1,ok=r===q.a;if(ok)score++;const b=document.createElement("div");b.className="correction";const t=document.createElement("b");t.textContent=(i+1)+". "+q.q;const p=document.createElement("p");p.className=ok?"correct":"incorrect";p.textContent=ok?"✓ Bonne réponse : "+q.o[q.a]:"✗ Ta réponse : "+(r<0?"Aucune réponse":q.o[r])+" | Bonne réponse : "+q.o[q.a];const e=document.createElement("p");e.textContent="Explication : "+q.e;b.append(t,p,e);z.appendChild(b);});
- const note=Math.round(score/questionsActuelles.length*2000)/100;document.getElementById("scoreValue").textContent=note+"/20";
- let msg=note>=16?"Excellent travail !":note>=14?"Très bien !":note>=10?"Résultat satisfaisant. Continue à progresser.":"Il faut revoir les cours et refaire les exercices.";if(finTemps)msg+=" Le temps est écoulé.";
- document.getElementById("scoreMessage").textContent=msg+" Tu as obtenu "+score+" bonne(s) réponse(s) sur "+questionsActuelles.length+".";
- document.getElementById("examArea").style.display="none";document.getElementById("examResult").style.display="block";
- enregistrerResultat({matiere:sujetActuel,note,bonnes:score,total:questionsActuelles.length,date:new Date().toLocaleString("fr-FR")});document.getElementById("examResult").scrollIntoView({behavior:"smooth"});
-}
-function annulerEvaluation(){if(!confirm("Veux-tu vraiment annuler cette évaluation ?"))return;clearInterval(intervalle);evaluationActive=false;document.getElementById("examArea").style.display="none";document.getElementById("evalOptions").style.display="grid";}
-function nouvelleEvaluation(){document.getElementById("examResult").style.display="none";document.getElementById("evalOptions").style.display="grid";document.getElementById("evalOptions").scrollIntoView({behavior:"smooth"});}
-
-/* HISTORIQUE LOCAL */
-function lireHistorique(){try{return JSON.parse(localStorage.getItem("mathia_historique")||"[]");}catch(e){return [];}}
-function enregistrerResultat(r){const h=lireHistorique();h.unshift(r);try{localStorage.setItem("mathia_historique",JSON.stringify(h.slice(0,50)));}catch(e){alert("Impossible d'enregistrer l'historique sur cet appareil.");}afficherHistorique();}
-function afficherHistorique(){
- const h=lireHistorique(),z=document.getElementById("historyList");z.innerHTML="";document.getElementById("nombreEvaluations").textContent=h.length;
- if(!h.length){z.textContent="Aucun résultat enregistré pour le moment.";document.getElementById("meilleureNote").textContent="0/20";document.getElementById("moyenneNotes").textContent="0/20";return;}
- const notes=h.map(x=>Number(x.note)||0),max=Math.max(...notes),moy=notes.reduce((a,b)=>a+b,0)/notes.length;
- document.getElementById("meilleureNote").textContent=max+"/20";document.getElementById("moyenneNotes").textContent=(Math.round(moy*100)/100)+"/20";
- h.forEach(x=>{const b=document.createElement("div");b.className="history-item";const t=document.createElement("b");t.textContent=x.matiere+" : "+x.note+"/20";const d=document.createElement("p");d.textContent=x.date;const s=document.createElement("small");s.textContent=x.bonnes+" bonne(s) réponse(s) sur "+x.total;b.append(t,d,s);z.appendChild(b);});
-}
-function effacerHistorique(){if(!confirm("Effacer définitivement tout l'historique de cet appareil ?"))return;localStorage.removeItem("mathia_historique");afficherHistorique();}
-
-/* INITIALISATION */
-afficherCours();actualiserChapitres();afficherHistorique();
+function escapeHTML(s){return s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function filterCourses(){const q=$("searchCourse").value.toLowerCase().trim();document.querySelectorAll(".chapter").forEach(d=>{d.classList.toggle("hidden",!d.dataset.search.includes(q));if(q&&d.dataset.search.includes(q))d.open=true;});document.querySelectorAll(".subject-title").forEach(h=>{let next=h.nextElementSibling,show=false;while(next&&!next.classList.contains("subject-title")){if(!next.classList.contains("hidden"))show=true;next=next.nextElementSibling;}h.classList.toggle("hidden",!show);});}
+function initSelects(){chapterList.forEach(c=>{const o=document.createElement("option");o.value=c.title;o.textContent=c.subject+" — "+c.title;$("trainingChapter").appendChild(o);});}
+function bankFor(title){return questionBanks[title]||[];}
+function buildQuestions(title,count=50){const base=bankFor(title);if(!base.length)return[];const out=[];for(let i=0;i<count;i++){const q=base[i%base.length];out.push({q:q[0],a:q[1],correct:q[2],why:q[3]});}return out;}
+function startTraining(){const title=$("trainingChapter").value;trainingQuestions=buildQuestions(title,50);trainingIndex=0;trainingScore=0;if(!trainingQuestions.length){$("trainingArea").innerHTML="<p>Questions en préparation pour ce chapitre.</p>";return;}showTrainingQuestion();}
+function showTrainingQuestion(){const q=trainingQuestions[trainingIndex];$("trainingArea").innerHTML=`<div class="small">Question ${trainingIndex+1} / ${trainingQuestions.length} · Bonnes réponses : ${trainingScore}</div><div class="progress-track"><div class="progress-fill" style="width:${(trainingIndex/trainingQuestions.length)*100}%"></div></div><div class="quizbox"><p class="question">${escapeHTML(q.q)}</p><div class="answers">${q.a.map((a,i)=>`<label><input type="radio" name="trainAnswer" value="${i}"> ${escapeHTML(a)}</label>`).join("")}</div><div id="trainFeedback"></div><div class="button-row"><button onclick="checkTraining()">Valider</button><button class="secondary" onclick="skipTraining()">Passer</button></div></div>`;}
+function checkTraining(){const sel=document.querySelector('input[name="trainAnswer"]:checked');if(!sel){alert("Choisis une réponse.");return;}const q=trainingQuestions[trainingIndex],ok=Number(sel.value)===q.correct;if(ok)trainingScore++;$("trainFeedback").innerHTML=`<div class="feedback ${ok?"correct":"incorrect"}"><b>${ok?"Bonne réponse !":"Pas tout à fait."}</b> ${escapeHTML(q.why)}</div><button class="teal" onclick="nextTraining()">Question suivante</button>`;document.querySelectorAll('input[name="trainAnswer"]').forEach(x=>x.disabled=true);}
+function skipTraining(){nextTraining();}
+function nextTraining(){trainingIndex++;if(trainingIndex>=trainingQuestions.length){$("trainingArea").innerHTML=`<h3>Entraînement terminé !</h3><p>Résultat : <b>${trainingScore} / ${trainingQuestions.length}</b></p><p>${Math.round(trainingScore/trainingQuestions.length*100)} % de bonnes réponses.</p><button onclick="startTraining()">Recommencer</button>`;return;}showTrainingQuestion();}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startExam(){const subject=$("examSubject").value;let titles=chapterList.filter(c=>subject==="all"||c.subject===subject).map(c=>c.title);let all=titles.flatMap(t=>buildQuestions(t,5));examQuestions=shuffle(all).slice(0,10);examAnswers=Array(10).fill(null);examStart=Date.now();renderExam();if(examTimer)clearInterval(examTimer);examTimer=setInterval(()=>{const el=$("examClock");if(el){let s=Math.floor((Date.now()-examStart)/1000);el.textContent=Math.floor(s/60)+" min "+(s%60)+" s";}},1000);}
+function renderExam(){if(!examQuestions.length)return;$("examArea").innerHTML=`<div class="small">Durée : <span id="examClock">0 min 0 s</span></div><div class="progress-track"><div class="progress-fill" style="width:0%" id="examProgress"></div></div><div id="examQuestions"></div><button class="teal" onclick="finishExam()">Terminer et corriger</button>`;
+const root=$("examQuestions");examQuestions.forEach((q,i)=>{const d=document.createElement("div");d.className="quizbox";d.innerHTML=`<p class="question">${i+1}. ${escapeHTML(q.q)}</p><div class="answers">${q.a.map((a,j)=>`<label><input type="radio" name="exam${i}" value="${j}" onchange="examAnswers[${i}]=${j};updateExamProgress()"> ${escapeHTML(a)}</label>`).join("")}</div>`;root.appendChild(d);});}
+function updateExamProgress(){const n=examAnswers.filter(x=>x!==null).length;const p=$("examProgress");if(p)p.style.width=(n/10*100)+"%";}
+function finishExam(){if(examTimer)clearInterval(examTimer);let score=0;examQuestions.forEach((q,i)=>{if(examAnswers[i]===q.correct)score++;});const note=score*2;const elapsed=Math.floor((Date.now()-examStart)/1000);const result={date:new Date().toLocaleString("fr-FR"),subject:$("examSubject").value,score:note,correct:score,total:10,duration:elapsed};const hist=getHistory();hist.unshift(result);localStorage.setItem("mathia_history",JSON.stringify(hist.slice(0,100)));let html=`<h3>Résultat : ${note}/20</h3><p>${score} bonne(s) réponse(s) sur 10.</p><p class="small">Temps : ${Math.floor(elapsed/60)} min ${elapsed%60} s</p>`;
+examQuestions.forEach((q,i)=>{const ok=examAnswers[i]===q.correct;html+=`<div class="feedback ${ok?"correct":"incorrect"}"><b>Question ${i+1} — ${ok?"Correct":"Incorrect"}</b><br>Réponse attendue : ${escapeHTML(q.a[q.correct])}<br>${escapeHTML(q.why)}</div>`;});html+='<div class="button-row"><button onclick="startExam()">Nouvelle évaluation</button></div>';$("examArea").innerHTML=html;refreshProgress();}
+function getHistory(){try{return JSON.parse(localStorage.getItem("mathia_history")||"[]");}catch(e){return[];}}
+function refreshProgress(){const h=getHistory();$("totalExams").textContent=h.length;if(!h.length){$("bestScore").textContent="—";$("averageScore").textContent="—";$("historyList").innerHTML="<p class='small'>Tes résultats apparaîtront ici.</p>";return;}const scores=h.map(x=>x.score);$("bestScore").textContent=Math.max(...scores).toFixed(1);$("averageScore").textContent=(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1);$("historyList").innerHTML=h.slice(0,15).map(x=>`<div class="quizbox"><b>${escapeHTML(x.subject==="all"?"Toutes les matières":x.subject)}</b> — ${x.score}/20 <div class="small">${escapeHTML(x.date)} · ${x.correct}/${x.total} bonnes réponses</div></div>`).join("");}
+function clearHistory(){if(!confirm("Effacer tous les résultats enregistrés sur cet appareil ?"))return;localStorage.removeItem("mathia_history");refreshProgress();}
+renderCourses();initSelects();refreshProgress();
 </script>
 </body>
-                                  </html>
+</html>
